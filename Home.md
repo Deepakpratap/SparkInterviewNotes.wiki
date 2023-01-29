@@ -3,6 +3,7 @@ Welcome to the SparkInterviewNotes wiki!
 ![image](https://user-images.githubusercontent.com/16176176/215335380-ddd0e656-96f6-40d6-839a-dc7ad29d770d.png)
 
 Q. What is spark ?
+
 Apache Spark is an open-source, distributed computing system used for big data processing and analytics. It was designed to handle large-scale data processing tasks, such as those encountered in big data and machine learning applications, more efficiently than traditional big data systems like Hadoop MapReduce.
 
 Spark provides a fast and flexible data processing framework that can be used for a variety of tasks, including:
