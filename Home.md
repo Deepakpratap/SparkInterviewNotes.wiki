@@ -11,7 +11,6 @@ Spark provides a fast and flexible data processing framework that can be used fo
 * Batch Processing: Spark can process large datasets in batch mode, making it a good fit for tasks like data extraction, transformation, and loading (ETL) and data warehousing.
 
 * Stream Processing: Spark supports real-time stream processing, allowing it to handle data in motion, such as log data or social media feeds, in near-real-time.
-
 * Machine Learning: Spark provides a scalable machine learning library, MLlib, which can be used to build and deploy large-scale machine learning models.
 
 * Graph Processing: Spark provides a graph processing library, GraphX, which can be used to analyze and manipulate graph-structured data, such as social networks.
@@ -45,3 +44,9 @@ Apache Spark's architecture is a combination of several components that work tog
 * Cluster Manager: Spark can run on a variety of cluster managers, including standalone clusters, Apache Mesos, Apache Hadoop YARN, and Kubernetes. The cluster manager is responsible for allocating resources, such as CPU, memory, and network bandwidth, to the Spark application.
 
    In summary, Spark's architecture is designed to provide a fast and flexible platform for large-scale data processing by combining a powerful core, several modules for different data processing tasks, and a variety of cluster managers for resource allocation.
+
+**Q. Describe the difference between persistence and broadcast ?**
+
+In Apache Spark, "**persistence**" refers to the process of storing an RDD or Dataset in memory or disk so it can be reused efficiently across parallel operations. Persisted RDDs can be unpersisted when they are no longer needed.
+
+On the other hand, "**broadcast**" is a mechanism to efficiently send a read-only variable to all worker nodes, so they can access it without needing to send the data over the network multiple times. This is useful for data that is small enough to fit in memory, but too large to fit on the stack of each worker node.
