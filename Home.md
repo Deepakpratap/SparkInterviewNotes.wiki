@@ -2,7 +2,7 @@
 ![image](https://user-images.githubusercontent.com/16176176/215335307-6e98c14f-8582-4153-8c01-5369d96346e4.png)![image](https://user-images.githubusercontent.com/16176176/215335380-ddd0e656-96f6-40d6-839a-dc7ad29d770d.png)
 
 
-Q. What is spark ?
+**Q. What is spark ?**
 
 Apache Spark is an open-source, distributed computing system used for big data processing and analytics. It was designed to handle large-scale data processing tasks, such as those encountered in big data and machine learning applications, more efficiently than traditional big data systems like Hadoop MapReduce.
 
@@ -17,3 +17,31 @@ Spark provides a fast and flexible data processing framework that can be used fo
 * Graph Processing: Spark provides a graph processing library, GraphX, which can be used to analyze and manipulate graph-structured data, such as social networks.
 
 * Spark's key strengths include its fast in-memory data processing capabilities, its ability to scale across a cluster of commodity hardware, and its support for a wide range of programming languages, including Scala, Python, and Java.
+
+**Q. What is the difference between action and transformation in spark ?**
+
+In Apache Spark, an action and a transformation are two distinct types of operations that can be performed on RDDs (Resilient Distributed Datasets) or DataFrames.
+
+* Transformation: A transformation is a operation that produces a new RDD/DataFrame from an existing one. Transformations are lazy operations in Spark, meaning that they do not produce any results until an action is called. Examples of transformations include map, filter, and reduce.
+
+* Action: An action is an operation that returns a value to the driver program or writes data to an external storage system. Actions trigger the computation of transformations, causing the RDD/DataFrame to be evaluated. Examples of actions include count, first, collect, and saveAsTextFile.
+
+  In summary, transformations define a set of operations to be performed on an RDD/DataFrame, but the actual computation does not occur until an action is called. Actions are the operations that initiate the computation of the transformations and produce a result.
+
+**Q. Describe spark architecture ?**
+
+Apache Spark's architecture is a combination of several components that work together to provide a fast and flexible platform for large-scale data processing. Here are the key components of Spark's architecture:
+
+* Spark Core: The Spark Core is the foundation of the Spark architecture and provides the basic functionality for Spark, including the task scheduler, memory manager, and the Resilient Distributed Dataset (RDD) API.
+
+* Spark SQL: Spark SQL is a module for structured data processing that allows you to query data using SQL as well as the Spark API. It includes the DataFrame API, which provides a programmatic interface for working with structured data.
+
+* Spark Streaming: Spark Streaming is a module for real-time stream processing that allows you to process data in real-time as it arrives. It provides a high-level API for processing streaming data, including windowing and state management.
+
+* Spark MLlib: Spark MLlib is a module for machine learning that provides a library of algorithms for data analysis, including classification, regression, clustering, and recommendation.
+
+* Spark GraphX: Spark GraphX is a module for graph processing that provides a high-level API for graph analytics, including graph algorithms and graph data structures.
+
+* Cluster Manager: Spark can run on a variety of cluster managers, including standalone clusters, Apache Mesos, Apache Hadoop YARN, and Kubernetes. The cluster manager is responsible for allocating resources, such as CPU, memory, and network bandwidth, to the Spark application.
+
+   In summary, Spark's architecture is designed to provide a fast and flexible platform for large-scale data processing by combining a powerful core, several modules for different data processing tasks, and a variety of cluster managers for resource allocation.
