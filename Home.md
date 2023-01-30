@@ -121,3 +121,12 @@ Ans : Reducing the number of shuffles in a Spark job can help optimize performan
 * Combining multiple operations into a single stage to reduce shuffling overhead.
 * Using broadcast variables to distribute small lookup tables to all executors instead of shuffling the data.
 By reducing the number of shuffles, you can improve the performance of your Spark job by reducing I/O and network overhead, and by allowing Spark to process data more efficiently.
+
+**Q. what is column pruning in spark and how it helps in optimize spark job ?**
+Ans : Column pruning in Spark refers to the process of selecting only the relevant columns from a data source that are required to support the operations in a Spark job, rather than processing the entire dataset. This optimization technique can significantly improve the performance of Spark jobs by reducing the amount of data that needs to be processed and stored in memory.
+
+By pruning unnecessary columns, Spark can use less memory, reduce disk I/O, and minimize network traffic, as it needs to transfer and process only the relevant data. Additionally, pruning columns can also improve query performance by reducing the time required to scan and filter the data.
+
+To enable column pruning in Spark, you need to use DataFrames or SparkSQL, as these APIs allow Spark to analyze the query plan and determine which columns are required for processing. The column pruning optimization is automatically performed by Spark, so there is no need for explicit configuration.
+
+It's important to note that column pruning can have a significant impact on performance, especially when working with large datasets, so it's a best practice to always use DataFrames or SparkSQL when processing data in Spark.
