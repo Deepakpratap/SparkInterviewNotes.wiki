@@ -77,3 +77,47 @@ Apache Spark's architecture is a combination of several components that work tog
 In Apache Spark, "**persistence**" refers to the process of storing an RDD or Dataset in memory or disk so it can be reused efficiently across parallel operations. Persisted RDDs can be unpersisted when they are no longer needed.
 
 On the other hand, "**broadcast**" is a mechanism to efficiently send a read-only variable to all worker nodes, so they can access it without needing to send the data over the network multiple times. This is useful for data that is small enough to fit in memory, but too large to fit on the stack of each worker node.
+
+**Q. How to optimize spark jobs ?**
+Ans:
+* Data partitioning
+* Data caching
+* Compression
+* Broadcast variables
+* Executor memory configuration
+* Use of SparkSQL and Dataframes
+* Reuse of RDDs and persist them
+* Reduce the number of shuffles
+* Parallelism level configuration
+* Use vectorized operations and column pruning.
+**Q.what is Executor memory configuration in spark and how it can improve performance ?**
+Ans:
+Executor memory configuration in Apache Spark refers to the amount of memory allocated to each executor that runs on a worker node in a cluster. By optimizing the executor memory, you can improve the performance of Spark applications by allowing them to store more data in memory and reducing disk I/O.
+
+When you set the executor memory higher, Spark can cache more data in memory, which can speed up future processing. However, if the executor memory is set too high, it can lead to increased garbage collection overhead and negatively impact performance.
+
+To optimize executor memory configuration, you should consider factors such as the size of your data and the number of cores available in your cluster. A general guideline is to allocate 60-70% of available memory to the executor, leaving the rest for overhead.
+
+You can configure executor memory in Spark through the spark.executor.memory configuration property in the Spark configuration file or by setting the --executor-memory command-line option when you start a Spark application.
+
+**Q.How do Parallelism level configuration optimize spark job and how to configure them ?**
+Ans :
+* Parallelism level configuration in Spark refers to the number of parallel tasks that can be executed concurrently within a single stage of a Spark application. Increasing the parallelism level can improve the performance of Spark jobs by distributing the processing workload across multiple cores, reducing processing time.
+
+* To configure the parallelism level, you can set the "spark.default.parallelism" configuration property in the Spark configuration file or the --conf spark.default.parallelism command-line option. The ideal value for the parallelism level depends on several factors, including the number of cores available in your cluster, the size of your data, and the type of operations being performed.
+
+* A good starting point is to set the parallelism level equal to the total number of cores in your cluster divided by the number of executors. However, you may need to experiment to determine the optimal value, as it can vary depending on the specifics of your environment and the workload of your Spark job.
+
+* It's important to note that setting the parallelism level too high can lead to increased overhead and decreased performance, while setting it too low can limit the processing capacity of your Spark job.
+
+Shuffling in Spark refers to the process of redistributing data across different partitions to support certain operations, such as grouping, joining, and aggregating data. While shuffling is an essential aspect of Spark's processing model, it can also be a performance bottleneck, as it requires significant I/O and network resources.
+
+Q. How Reducing number of shuffles help in optimize spark job ?
+Ans : Reducing the number of shuffles in a Spark job can help optimize performance by reducing the amount of I/O and network overhead. This can be achieved by:
+
+* Minimizing the number of transformations that require shuffling, such as reduceByKey and groupByKey.
+* Using operations that avoid shuffling where possible, such as map and filter.
+* Repartitioning data appropriately to minimize the need for shuffling.
+* Combining multiple operations into a single stage to reduce shuffling overhead.
+* Using broadcast variables to distribute small lookup tables to all executors instead of shuffling the data.
+By reducing the number of shuffles, you can improve the performance of your Spark job by reducing I/O and network overhead, and by allowing Spark to process data more efficiently.
