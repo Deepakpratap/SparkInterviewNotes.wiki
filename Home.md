@@ -166,14 +166,5 @@ Q. Frequently asked spark sql interview questions ?
 
 Ans : Here are some of the most frequently asked questions in Spark SQL interviews:
 
-**What is Spark SQL and how does it differ from traditional SQL?**
-**Can you explain the architecture of Spark SQL and its components?**
-**How does Spark SQL integrate with Spark and its other components?**
-**How does Spark SQL handle schema evolution and schema inference?**
-**How do you perform data loading and data retrieval in Spark SQL?**
-**Can you explain the process of creating and querying Spark SQL dataframes?**
-**How does Spark SQL handle join operations and other complex queries?**
-**Can you discuss the performance optimization techniques used in Spark SQL?**
-**How does Spark SQL handle data partitioning and parallel processing?**
-**Can you discuss the security features of Spark SQL and how they are implemented?**
+
 These questions test the candidate's understanding of the fundamentals of Spark SQL, as well as their knowledge of the Spark SQL architecture, data processing and optimization, and security. The candidate's ability to explain complex concepts in a clear and concise manner, and their hands-on experience with Spark SQL, will also be important factors in determining their suitability for the role.
