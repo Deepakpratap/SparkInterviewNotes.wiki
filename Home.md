@@ -145,3 +145,19 @@ Partition your data: The first step to parallel processing in Spark is to partit
 * **Execute your Spark job**: Once you have partitioned your data and configured the parallelism level and executor memory, you can execute your Spark job by submitting it to the Spark cluster.
 
 It's important to note that parallel processing in Spark requires a cluster of machines, so you will need access to a cluster or a cloud-based Spark service in order to run your jobs in parallel. Additionally, the optimal parallelism level and executor memory configuration will depend on the specifics of your environment and the workload of your Spark job, so you may need to experiment to determine the best settings.
+
+**Q. What are the different kind of memory in spark ?**
+
+Ans : In Spark, there are several types of memory used for various purposes:
+
+**Executor memory**: This is the memory used by each executor process in a Spark cluster. It is used to store the data that is processed by the executor, as well as the overhead of the Spark execution engine. The executor memory is configurable and can be set using the "spark.executor.memory" configuration property.
+
+**Driver memory**: This is the memory used by the Spark driver process, which is responsible for coordinating the execution of tasks across the Spark cluster. The driver memory is also configurable and can be set using the "spark.driver.memory" configuration property.
+
+**Storage memory**: This is the memory used by Spark to cache the intermediate results of transformations, as well as the final results of actions. The storage memory is managed by Spark's storage layer, and is used to store RDDs and DataFrames in memory for fast access. The storage memory can be configured using the "spark.memory.storageFraction" and "spark.memory.fraction" configuration properties.
+
+**Shuffle memory**: This is the memory used by Spark for shuffling operations, such as groupByKey, reduceByKey, and join. The shuffle memory is used to store the intermediate results of shuffling operations, and can be configured using the "spark.shuffle.memoryFraction" configuration property.
+
+**Off-heap memory**: This is memory that is not part of the Java heap, and is used by Spark for storing large RDDs and DataFrames that cannot fit in the Java heap. Off-heap memory can be used to overcome Java heap size limitations, and can be configured using the "spark.memory.offHeap.enabled" and "spark.memory.offHeap.size" configuration properties.
+
+It's important to properly configure the various memory settings in Spark to ensure optimal performance and to avoid out-of-memory errors.
