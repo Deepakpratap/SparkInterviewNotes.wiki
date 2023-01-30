@@ -112,7 +112,7 @@ Ans :
 
 Shuffling in Spark refers to the process of redistributing data across different partitions to support certain operations, such as grouping, joining, and aggregating data. While shuffling is an essential aspect of Spark's processing model, it can also be a performance bottleneck, as it requires significant I/O and network resources.
 
-Q. How Reducing number of shuffles help in optimize spark job ?
+**Q. How Reducing number of shuffles help in optimize spark job ?**
 Ans : Reducing the number of shuffles in a Spark job can help optimize performance by reducing the amount of I/O and network overhead. This can be achieved by:
 
 * Minimizing the number of transformations that require shuffling, such as reduceByKey and groupByKey.
