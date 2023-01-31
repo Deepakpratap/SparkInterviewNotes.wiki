@@ -27,7 +27,7 @@ Types of transformations in Spark include: map, filter, flatMap, union, and grou
 
 Spark SQL is a module in Spark that provides an interface for working with structured data using SQL-like queries. It's used for querying large data sets stored in Hadoop Distributed File System (HDFS), Apache HBase, or other data sources.
 
-Q.What is Spark Streaming and what is it used for?
+**Q.What is Spark Streaming and what is it used for?**
 
 Spark Streaming is a module in Spark that allows real-time data processing. It's used for processing data streams in real-time, such as log data, sensor data, and social media feeds.
 
@@ -97,7 +97,9 @@ Ans:
 * Reduce the number of shuffles
 * Parallelism level configuration
 * Use vectorized operations and column pruning.
+
 **Q.what is Executor memory configuration in spark and how it can improve performance ?**
+
 Ans:
 Executor memory configuration in Apache Spark refers to the amount of memory allocated to each executor that runs on a worker node in a cluster. By optimizing the executor memory, you can improve the performance of Spark applications by allowing them to store more data in memory and reducing disk I/O.
 
@@ -108,6 +110,7 @@ To optimize executor memory configuration, you should consider factors such as t
 You can configure executor memory in Spark through the spark.executor.memory configuration property in the Spark configuration file or by setting the --executor-memory command-line option when you start a Spark application.
 
 **Q.How do Parallelism level configuration optimize spark job and how to configure them ?**
+
 Ans :
 * Parallelism level configuration in Spark refers to the number of parallel tasks that can be executed concurrently within a single stage of a Spark application. Increasing the parallelism level can improve the performance of Spark jobs by distributing the processing workload across multiple cores, reducing processing time.
 
