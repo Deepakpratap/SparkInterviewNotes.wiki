@@ -178,3 +178,12 @@ Ans : Here are some of the most frequently asked questions in Spark SQL intervie
 
 
 These questions test the candidate's understanding of the fundamentals of Spark SQL, as well as their knowledge of the Spark SQL architecture, data processing and optimization, and security. The candidate's ability to explain complex concepts in a clear and concise manner, and their hands-on experience with Spark SQL, will also be important factors in determining their suitability for the role.
+
+**Q.what does property spark.driver.maxResultSize does ?**
+
+Ans :
+The property "spark.driver.maxResultSize" in Apache Spark sets the maximum size of data that can be collected from the executors and returned to the driver as the result of an action. This setting is used to prevent the driver from running out of memory when collecting a large amount of data from the executors. The default value is typically 1 GB.
+
+**Q.what does property spark.executor.instances does ?**
+
+Ans:The property "spark.executor.instances" in Apache Spark sets the number of executor instances to launch for a Spark application. The number of executor instances determines the parallelism of a Spark application, as each executor runs multiple tasks concurrently. The default value is determined by the cluster manager (e.g. YARN, Mesos) used to launch the application.
