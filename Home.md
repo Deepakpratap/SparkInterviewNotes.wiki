@@ -360,12 +360,12 @@ Because Spark DataFrames support a schema, they can be optimized for performance
 
 In summary, Spark DataFrames provide a more user-friendly and optimized API for working with structured data in Spark, while Spark RDDs provide a lower-level and unstructured API for working with data in Spark.
 
-Q. 
+**Q. How do you create a Spark DataFrame from an existing RDD?**
 
 Ans : To create a Spark DataFrame from an existing RDD, you need to first convert the RDD into a Spark DataFrame and then specify the schema for the DataFrame. The schema defines the structure of the DataFrame, including the names and data types of the columns.
 
 Here is an example in Scala that demonstrates how to create a Spark DataFrame from an existing RDD:
-`
+```
 import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.types._
 
@@ -390,33 +390,31 @@ val df = spark.createDataFrame(rdd).toDF("id", "name", "age")
 // Show the DataFrame
 df.show()
 
-`
+```
 In this example, an RDD is created using the sparkContext.parallelize method, and a schema is defined using the StructType and StructField classes from the Spark SQL API. The RDD is then converted into a Spark DataFrame using the createDataFrame method of the SparkSession. Finally, the DataFrame is displayed using the show method.
 
 This is just one example of how to create a Spark DataFrame from an existing RDD. There are many other ways to create Spark DataFrames, including reading data from external sources such as databases, CSV files, or JSON files.
 
 
-Q. 
+**Q. How do you perform data transformation and aggregation operations on a Spark DataFrame?**
 
 Ans:
 
 Spark DataFrames provide a high-level API for performing data transformations and aggregation operations. Spark DataFrames support a wide range of operations, including filtering, mapping, aggregating, and grouping, among others. Here are a few examples of common data transformation and aggregation operations on a Spark DataFrame:
 
 * Filtering: To filter the data in a Spark DataFrame, you can use the filter method and pass a condition in the form of a SQL expression or a user-defined function. For example:
-`
-val filteredDF = df.filter("age > 30")
 
-`
+`val filteredDF = df.filter("age > 30")`
+
 * Mapping: To transform the data in a Spark DataFrame, you can use the map method and pass a user-defined function that takes a single row as input and returns a new row as output. For example:
 
-`
-val mappedDF = df.map(row => (row(0), row(1).toString.toUpperCase, row(2)))
 
-`
+`val mappedDF = df.map(row => (row(0), row(1).toString.toUpperCase, row(2)))`
+
 * Aggregating: To aggregate the data in a Spark DataFrame, you can use the agg method and pass an aggregation function that defines the aggregation operation to perform. For example:
-`
-val aggregatedDF = df.agg(avg("age"), min("age"), max("age"))
-`
+
+`val aggregatedDF = df.agg(avg("age"), min("age"), max("age"))`
+
 * Grouping: To group the data in a Spark DataFrame, you can use the groupBy method and pass the name of one or more columns to group by. You can then perform aggregation operations on the grouped data using the agg method. For example:
 
 `val groupedDF = df.groupBy("name").agg(avg("age"), min("age"), max("age"))`
@@ -572,6 +570,8 @@ Spark DataFrames provide a convenient and efficient way to read and write data t
 
 In summary, Spark DataFrames provide several methods for reading and writing data to and from external sources, including CSV/TSV, Parquet, JSON, and databases.
 
+## **Some coding Examples**
+
 **Q. Can you give an example of a complex data processing task you have implemented using Spark DataFrames?**
 
 Ans : Well, this answer from chatGPT is very much interesting 🥇 .
@@ -621,7 +621,7 @@ These examples demonstrate how Spark DataFrames can be used to efficiently perfo
 
 Ans : Sure! Here are a few PySpark coding interview questions with answers:
 
-* How would you sum the total sales of each product?
+* **How would you sum the total sales of each product?**
 
 
 ```
@@ -637,7 +637,7 @@ result_df = sales_df.groupBy("product_id").agg(F.sum("sales").alias("total_sales
 result_df.show()
 
 ```
-Q. **How would you find the top 5 products with the highest sales?**
+* Q. **How would you find the top 5 products with the highest sales?**
 
 Ans : 
 
@@ -658,7 +658,7 @@ top_5_df.show()
 
 ```
 
-**Q. How would you compute the average rating for each product?**
+* **Q. How would you compute the average rating for each product?**
 
 Ans:
 ```
@@ -674,7 +674,7 @@ result_df = reviews_df.groupBy("product_id").agg(F.avg("rating").alias("avg_rati
 result_df.show()
 
 ```
-**Q. How would you count the number of unique users for each product?**
+* **Q. How would you count the number of unique users for each product?**
 
 Ans: 
 ```
