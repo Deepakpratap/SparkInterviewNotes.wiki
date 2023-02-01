@@ -172,6 +172,21 @@ Ans : In Spark, there are several types of memory used for various purposes:
 
 It's important to properly configure the various memory settings in Spark to ensure optimal performance and to avoid out-of-memory errors.
 
+**Q. In what fraction we should divide different memory requirement in spark ?**
+
+Ans : The fraction of memory to be allocated to different components in Apache Spark depends on various factors such as the size of your data, the complexity of your queries, the number of concurrent queries, and the amount of memory available on your cluster. There is no one-size-fits-all answer, and the best way to determine the optimal memory allocation is through experimentation and monitoring.
+
+However, here are some general guidelines for allocating memory in Spark:
+
+* Executor Memory: This is the amount of memory available to each executor for storing data and executing tasks. A good starting point is to allocate 50-60% of the total memory to this component.
+
+* Shuffle Memory: This is the amount of memory used for shuffle operations, such as grouping, joining, and aggregating data. A good starting point is to allocate 20-30% of the total memory to this component.
+
+* User Memory: This is the amount of memory used by user-defined functions, such as UDFs and aggregate functions. A good starting point is to allocate 10-20% of the total memory to this component.
+
+* Storage Memory: This is the amount of memory used for caching data in Spark. A good starting point is to allocate 10% of the total memory to this component.
+
+ These are rough guidelines, and you should adjust the memory allocation based on your specific use case and the behavior of your cluster. Spark provides several configuration options, such as spark.executor.memory, spark.shuffle.memoryFraction, and spark.storage.memoryFraction, that allow you to fine-tune the memory allocation.
 
 **Q.what does property spark.driver.maxResultSize does ?**
 
