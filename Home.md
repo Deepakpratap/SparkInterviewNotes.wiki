@@ -572,7 +572,7 @@ Spark DataFrames provide a convenient and efficient way to read and write data t
 
 In summary, Spark DataFrames provide several methods for reading and writing data to and from external sources, including CSV/TSV, Parquet, JSON, and databases.
 
-**Q. Can you give an example of a complex data processing task you have implemented using Spark DataFrames? **
+**Q. Can you give an example of a complex data processing task you have implemented using Spark DataFrames?**
 
 Ans : Well, this answer from chatGPT is very much interesting 🥇 .
  As a language model AI, I do not have personal experiences. However, here is a common complex data processing task that can be implemented using Spark DataFrames:
@@ -616,3 +616,13 @@ review_count_df.persist(StorageLevel.MEMORY_ONLY)
 
 ```
 These examples demonstrate how Spark DataFrames can be used to efficiently perform complex data processing tasks such as joining and aggregating large datasets.
+
+**Q. can you give me some coding interview question for pyspark with answers**
+
+Ans : Sure! Here are a few PySpark coding interview questions with answers:
+
+* How would you sum the total sales of each product?
+
+
+```
+```
