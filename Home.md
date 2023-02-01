@@ -439,21 +439,23 @@ Ans : In Spark, you can perform a join operation between two DataFrames using th
 
 Here is an example of performing an inner join between two DataFrames in Spark:
 
-`df1 = spark.createDataFrame([(1, "John", 30), (2, "Jane", 35), (3, "Jim", 40)], ["id", "name", "age"])
+```
+df1 = spark.createDataFrame([(1, "John", 30), (2, "Jane", 35), (3, "Jim", 40)], ["id", "name", "age"])
 df2 = spark.createDataFrame([(1, "NYC"), (2, "LA"), (3, "SF")], ["id", "city"])
 
 result_df = df1.join(df2, df1.id == df2.id, "inner")
 result_df.show()
-`
+```
 
-`+---+-----+---+----+
+```
++---+-----+---+----+
 | id| name|age|city|
 +---+-----+---+----+
 |  1| John| 30| NYC|
 |  2| Jane| 35|  LA|
 |  3|  Jim| 40|  SF|
 +---+-----+---+----+
-`
+```
 
 
 
