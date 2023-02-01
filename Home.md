@@ -729,5 +729,15 @@ sum = rdd.reduce(lambda x, y: x + y)
 `rdd = sc.parallelize([1, 2, 3, 4, 5])`
 `flattened_rdd = rdd.flatMap(lambda x: [x, x*x])`
 
+Q. what is  sc.parallelize in spark represent ?
+
+Ans: sc.parallelize is a function in Apache Spark that is used to create a Resilient Distributed Dataset (RDD) from a local collection. It takes a collection as input and returns an RDD that can be processed in parallel. The sc object is an instance of the SparkContext class and is used to create RDDs and interact with the Spark cluster.
+
+Here's an example:
+
+`rdd = sc.parallelize([1, 2, 3, 4, 5])`
+
+In this example, we create an RDD from a local collection [1, 2, 3, 4, 5] using the sc.parallelize function and assign the resulting RDD to the variable rdd
+
 
 
