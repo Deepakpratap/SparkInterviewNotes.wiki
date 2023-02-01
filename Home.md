@@ -215,7 +215,7 @@ Spark SQL differs from traditional SQL in several ways:
 
 Overall, Spark SQL provides more advanced and scalable options for big data processing and analysis than traditional SQL databases, while still providing a familiar and intuitive SQL interface.
 
-Q. How does Spark SQL integrate with the Spark ecosystem ?
+**Q. How does Spark SQL integrate with the Spark ecosystem ?**
 
 Ans:
 
@@ -257,7 +257,7 @@ Ans: The key features of Spark SQL include:
 Overall, Spark SQL provides a comprehensive and convenient way to work with structured and semi-structured data in Spark, with a range of advanced features for big data processing and analysis.
 
 
-Q. Can you explain the architecture of Spark SQL?
+**Q. Can you explain the architecture of Spark SQL?**
 
 Ans: The architecture of Spark SQL can be broken down into the following main components:
 
@@ -305,7 +305,7 @@ Here are the steps you would follow:
 
 In this example, Spark SQL provides a powerful and convenient way to perform advanced analysis on large datasets, by combining the scalability and performance of Spark with the familiarity and expressiveness of SQL. By using Spark SQL, you can efficiently process and analyze large amounts of structured data and extract valuable insights from it.
 
-Q. How do you optimize Spark SQL performance?
+**Q. How do you optimize Spark SQL performance?**
 
 Ans : Here are some best practices for optimizing Spark SQL performance:
 
@@ -325,7 +325,7 @@ Ans : Here are some best practices for optimizing Spark SQL performance:
 
 In summary, optimizing Spark SQL performance involves a combination of techniques, including column pruning, partitioning, optimized file formats, the right data type, caching, indexes, and broadcast join. By following these best practices, you can ensure that your Spark SQL applications run as efficiently as possible
 
-Q. Can you explain how Spark SQL supports SQL and DataFrame API?
+**Q. Can you explain how Spark SQL supports SQL and DataFrame API?**
 
 Ans: Spark SQL supports both SQL and DataFrame API for querying and processing data.
 
@@ -335,7 +335,7 @@ DataFrame API: The DataFrame API is a programmatic interface for processing data
 
 Spark SQL supports both SQL and DataFrame API because they complement each other, and allow you to choose the right tool for the job based on your needs and preferences. The SQL interface is well suited for interactive queries and ad-hoc analysis, while the DataFrame API is more flexible and can be used for more complex data processing tasks. Both interfaces use the same underlying data structures and optimizations, so you can switch between them as needed and take advantage of Spark's powerful and scalable data processing capabilities.
 
-Q. Can you discuss the role of Spark SQL in big data processing?
+**Q. Can you discuss the role of Spark SQL in big data processing?**
 
 
 Ans: Spark SQL plays a crucial role in big data processing. It is a module within Apache Spark that provides a high-level API for querying and processing structured data. Here are some of the key reasons why Spark SQL is well suited for big data processing:
@@ -423,7 +423,37 @@ val aggregatedDF = df.agg(avg("age"), min("age"), max("age"))
 
 These are just a few examples of the many data transformation and aggregation operations that can be performed on a Spark DataFrame. Spark DataFrames also provide a rich set of functions for data manipulation and aggregation, including mathematical functions, string functions, date and time functions, and many others.
 
+**Q. What is the difference between the Spark DataFrame and Spark SQL API?**
 
+Ans: Spark DataFrames and Spark SQL API are both APIs for processing data in Apache Spark. The main difference is that Spark DataFrames provide a programmatic interface for processing data based on Spark's DataFrame abstraction, while Spark SQL provides a SQL interface for processing data.
+
+Spark DataFrames allow you to use Spark's optimized engine to perform distributed data processing, while still allowing you to use familiar programming constructs (such as SQL-like operations and APIs based on Pandas or R dataframes).
+
+On the other hand, Spark SQL provides a full SQL interface for querying structured data, which can be either data stored in Spark's supported file formats or external data sources. Spark SQL also supports reading and writing data using a variety of structured file formats, including Parquet, Avro, and ORC.
+
+In summary, both Spark DataFrames and Spark SQL API are powerful and flexible APIs for processing data in Spark, but Spark DataFrames are better suited for processing data using familiar programming constructs, while Spark SQL is better suited for processing data using SQL.
+
+**Q. How do you perform a join operation between two Spark DataFrames?**
+
+Ans : In Spark, you can perform a join operation between two DataFrames using the join method. The join method takes two DataFrames as input and returns a new DataFrame that contains the results of the join. The join type (inner, outer, left, or right) can be specified using the how parameter.
+
+Here is an example of performing an inner join between two DataFrames in Spark:
+
+`df1 = spark.createDataFrame([(1, "John", 30), (2, "Jane", 35), (3, "Jim", 40)], ["id", "name", "age"])
+df2 = spark.createDataFrame([(1, "NYC"), (2, "LA"), (3, "SF")], ["id", "city"])
+
+result_df = df1.join(df2, df1.id == df2.id, "inner")
+result_df.show()
+`
+
+`+---+-----+---+----+
+| id| name|age|city|
++---+-----+---+----+
+|  1| John| 30| NYC|
+|  2| Jane| 35|  LA|
+|  3|  Jim| 40|  SF|
++---+-----+---+----+
+`
 
 
 
