@@ -625,4 +625,68 @@ Ans : Sure! Here are a few PySpark coding interview questions with answers:
 
 
 ```
+from pyspark.sql import functions as F
+
+# Load the sales data into a DataFrame
+sales_df = spark.read.csv("sales.csv", header=True, inferSchema=True)
+
+# Group the data by product and compute the sum of sales for each product
+result_df = sales_df.groupBy("product_id").agg(F.sum("sales").alias("total_sales"))
+
+# Show the result
+result_df.show()
+
+```
+Q. **How would you find the top 5 products with the highest sales?**
+
+Ans : 
+
+```
+from pyspark.sql import functions as F
+
+# Load the sales data into a DataFrame
+sales_df = spark.read.csv("sales.csv", header=True, inferSchema=True)
+
+# Group the data by product and compute the sum of sales for each product
+result_df = sales_df.groupBy("product_id").agg(F.sum("sales").alias("total_sales"))
+
+# Sort the result in descending order by total sales and select the top 5 products
+top_5_df = result_df.sort(F.desc("total_sales")).limit(5)
+
+# Show the result
+top_5_df.show()
+
+```
+
+**Q. How would you compute the average rating for each product?**
+
+Ans:
+```
+from pyspark.sql import functions as F
+
+# Load the reviews data into a DataFrame
+reviews_df = spark.read.csv("reviews.csv", header=True, inferSchema=True)
+
+# Group the data by product and compute the average rating for each product
+result_df = reviews_df.groupBy("product_id").agg(F.avg("rating").alias("avg_rating"))
+
+# Show the result
+result_df.show()
+
+```
+**Q. How would you count the number of unique users for each product?**
+
+Ans: 
+```
+from pyspark.sql import functions as F
+
+# Load the reviews data into a DataFrame
+reviews_df = spark.read.csv("reviews.csv", header=True, inferSchema=True)
+
+# Group the data by product and compute the count of unique users for each product
+result_df = reviews_df.groupBy("product_id").agg(F.countDistinct("user_id").alias("unique_users"))
+
+# Show the result
+result_df.show()
+
 ```
