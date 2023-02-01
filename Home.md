@@ -690,3 +690,44 @@ result_df = reviews_df.groupBy("product_id").agg(F.countDistinct("user_id").alia
 result_df.show()
 
 ```
+## Some questions with RDD codes
+
+Q. Give few frequently used RDD functions with examples .
+
+Ans :
+
+Here are few frequently used RDD (Resilient Distributed Datasets) functions in Apache Spark with examples:
+
+* map - This function applies a given function to each element in the RDD and returns a new RDD.
+
+```
+rdd = sc.parallelize([1, 2, 3, 4, 5])
+squared_rdd = rdd.map(lambda x: x**2)
+
+```
+* filter - This function returns a new RDD containing only the elements that satisfy a given condition.
+
+```
+rdd = sc.parallelize([1, 2, 3, 4, 5])
+even_rdd = rdd.filter(lambda x: x % 2 == 0)
+```
+
+* reduce - This function aggregates the elements of an RDD using a given function.
+
+```
+rdd = sc.parallelize([1, 2, 3, 4, 5])
+sum = rdd.reduce(lambda x, y: x + y)
+
+```
+* groupByKey - This function groups the elements of an RDD by key.
+
+`rdd = sc.parallelize([(1, 'A'), (2, 'B'), (3, 'C'), (1, 'D')])`
+`grouped_rdd = rdd.groupByKey().mapValues(list)`
+
+* flatMap - This function returns a new RDD by applying a given function to each element in the RDD and flattening the results.
+
+`rdd = sc.parallelize([1, 2, 3, 4, 5])`
+`flattened_rdd = rdd.flatMap(lambda x: [x, x*x])`
+
+
+
