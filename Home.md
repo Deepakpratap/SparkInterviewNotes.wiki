@@ -213,7 +213,17 @@ Spark SQL is a module in Apache Spark that provides a programming interface for 
 
 Spark SQL is important because it allows for the processing and analysis of large and complex data sets by integrating SQL and Spark's built-in functionalities. It enables data scientists, data engineers, and business analysts to interact with data using a familiar SQL syntax, making it easier to extract insights from big data. Spark SQL also allows for seamless integration with other big data tools and data sources such as Hadoop, Hive, and Cassandra, enabling efficient and effective data processing across a range of use cases. In summary, Spark SQL provides a high-level and convenient way to work with big data, making it an essential tool for big data processing and analysis.
 
-Q. How does Spark SQL differ from traditional SQL?
+**Q. What is AQE in spark ?**
+
+Ans : In Apache Spark, the adaptive query execution (AQE) feature is a component of Spark SQL that optimizes query execution based on the characteristics of the data being processed and the current state of the cluster. The AQE engine works by monitoring the execution of each query, collecting information about the data being processed, and dynamically adjusting the execution plan as the query progresses.
+
+The AQE engine starts by generating a set of candidate query plans based on the query structure, data statistics, and cluster configuration. It then evaluates the performance of each plan and selects the best one. During query execution, the AQE engine continuously monitors performance metrics such as data skew, cluster resource utilization, and query progress, and adjusts the query plan accordingly if necessary.
+
+The AQE engine can make a number of optimizations, such as adjusting the distribution of data across nodes, dynamically adjusting the size of intermediate data structures, and choosing the most efficient algorithms for data processing.
+
+By adapting to changing conditions, the AQE engine can significantly improve the performance of Spark SQL queries, making it faster and more efficient to process large amounts of data.
+
+**Q. How does Spark SQL differ from traditional SQL?**
 
 Ans:
 Spark SQL differs from traditional SQL in several ways:
