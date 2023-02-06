@@ -847,6 +847,7 @@ _**Data Corruption**_: Spark can fail if the data is corrupted, either due to ha
 
   In summary, there are several reasons why a Spark job might fail, including memory issues, disk I/O issues, network latency issues, resource contention, and data corruption. To mitigate these failures, you can use various techniques such as caching, disk I/O optimization, resource allocation policies, and data validation.
 
+_**Join Strategies**_
 
 **Q. What are different join strategies in spark and provide when that will be used ?**
 
