@@ -862,3 +862,53 @@ _**Broadcast Join**_: This join strategy is used when one of the datasets is sma
 _**Cartesian Product**_: This join strategy is used when there is no join condition and both datasets are joined to produce all possible combinations of rows. Cartesian products can be very resource-intensive and slow, and should be used with caution.
 
 The choice of join strategy will depend on the size and structure of the datasets, the distribution of the join key, and the desired performance characteristics. In general, you should try to use the broadcast join or sort-merge join strategies when possible, as they are more efficient than the shuffled hash join strategy. When in doubt, you can use the Spark web UI to profile your Spark job and understand which join strategy is most appropriate for your data.
+
+**Q. What configuration needs to be changed in pyspark to change the join strategies ?**
+
+Ans: In PySpark, you can change the join strategy by modifying the configuration property spark.sql.join.preferSortMergeJoin.
+
+Here's an example of how you can change the join strategy in PySpark:
+
+```
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.appName("JoinStrategyExample").getOrCreate()
+
+# set the configuration property to prefer sort-merge join
+spark.conf.set("spark.sql.join.preferSortMergeJoin", "true")
+
+df1 = spark.createDataFrame([(1, "John"), (2, "Jane"), (3, "Jim")], ["id", "name"])
+df2 = spark.createDataFrame([(1, "NY"), (2, "LA"), (3, "SF")], ["id", "city"])
+
+joined_df = df1.join(df2, on="id", how="inner")
+
+```
+In this example, the configuration property spark.sql.join.preferSortMergeJoin is set to true using the spark.conf.set method. This means that Spark will prefer to use sort-merge join instead of shuffled hash join when performing a join.
+
+Note that the actual join strategy used by Spark may also depend on other factors such as the size of the data and the presence of an index or a broadcast hint.
+
+
+**Q. How to pyspark can perform broadcast join with example ?**
+
+Ans : In PySpark, you can perform a broadcast join by using the broadcast hint. The broadcast hint tells Spark to broadcast one of the smaller dataframes to all the executors, which can be much faster than shuffling the data over the network.
+
+Here's an example of how you can perform a broadcast join in PySpark:
+
+```
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import broadcast
+
+spark = SparkSession.builder.appName("BroadcastJoinExample").getOrCreate()
+
+df1 = spark.createDataFrame([(1, "John"), (2, "Jane"), (3, "Jim")], ["id", "name"])
+df2 = spark.createDataFrame([(1, "NY"), (2, "LA"), (3, "SF")], ["id", "city"])
+
+# perform a broadcast join by using the broadcast hint
+joined_df = df1.join(broadcast(df2), on="id", how="inner")
+
+
+```
+
+In this example, the smaller dataframe df2 is broadcasted to all the executors using the broadcast hint. This means that the df2 dataframe will be available on all the executors, and the join between df1 and df2 will be performed locally on each executor. This can be much faster than shuffling the data over the network, especially if the size of df2 is small compared to the size of df1.
+
+Note that the use of broadcast join is not always the best option, and it depends on the size of the dataframes and the available memory on the executors. If one of the dataframes is too large to fit in the memory of a single executor, Spark will fail with an out-of-memory error.
