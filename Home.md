@@ -847,3 +847,17 @@ _**Data Corruption**_: Spark can fail if the data is corrupted, either due to ha
 
   In summary, there are several reasons why a Spark job might fail, including memory issues, disk I/O issues, network latency issues, resource contention, and data corruption. To mitigate these failures, you can use various techniques such as caching, disk I/O optimization, resource allocation policies, and data validation.
 
+
+**Q. What are different join strategies in spark and provide when that will be used ?**
+
+Answer : In Apache Spark, there are several join strategies that can be used to join two datasets or dataframes, including:
+
+_**Shuffled Hash Join:**_ This is the default join strategy in Spark, and is used when both datasets are large and there is no information available to optimize the join. Spark shuffles the data across the network, then hashes the join key on both datasets, and performs the join by comparing the hash values. This join strategy can be very resource-intensive and slow, especially when the join key is not selective enough.
+
+_**Sort-Merge Join:**_ This join strategy is used when both datasets are already sorted on the join key. Spark sorts both datasets on the join key and performs the join by comparing the values in the sorted datasets. This join strategy is more efficient than a shuffled hash join, but requires both datasets to be sorted and requires additional disk I/O.
+
+_**Broadcast Join**_: This join strategy is used when one of the datasets is small enough to fit in memory on each node in the cluster. Spark broadcasts the small dataset to all nodes, then performs the join in memory on each node. This join strategy is very efficient when the small dataset fits in memory, but can be slow if the small dataset is too large to fit in memory.
+
+_**Cartesian Product**_: This join strategy is used when there is no join condition and both datasets are joined to produce all possible combinations of rows. Cartesian products can be very resource-intensive and slow, and should be used with caution.
+
+The choice of join strategy will depend on the size and structure of the datasets, the distribution of the join key, and the desired performance characteristics. In general, you should try to use the broadcast join or sort-merge join strategies when possible, as they are more efficient than the shuffled hash join strategy. When in doubt, you can use the Spark web UI to profile your Spark job and understand which join strategy is most appropriate for your data.
