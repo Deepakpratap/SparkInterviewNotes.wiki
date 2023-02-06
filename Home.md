@@ -50,6 +50,16 @@ Spark provides a fast and flexible data processing framework that can be used fo
 
 * Spark's key strengths include its fast in-memory data processing capabilities, its ability to scale across a cluster of commodity hardware, and its support for a wide range of programming languages, including Scala, Python, and Java.
 
+**Q. What is the difference between dataset and dataframe in spark ?**
+
+Answer : In Apache Spark, both Datasets and DataFrames are APIs for processing structured data, but they have some important differences.
+
+A _**DataFrame**_ is a distributed collection of data organized into named columns, similar to a table in a relational database or a data frame in R/Python. DataFrames can contain any type of data, including null values, and are designed to be flexible and scalable. They are optimized for use with Spark SQL, which provides a SQL-like interface for querying and manipulating the data.
+
+A _**Dataset**_, on the other hand, is a strongly-typed, immutable collection of data that can be processed using functional transformations and operations. Datasets are built on top of DataFrames and provide the benefits of Spark's Spark SQL engine, but also offer type safety, as well as the ability to write custom functions using the Spark API.
+
+  In summary, the main difference between Datasets and DataFrames is that Datasets are strongly typed, while DataFrames are more flexible and allow for storing data of any type. Datasets offer better performance and improved type safety, but have less flexibility, while DataFrames are more flexible and allow for more complex data processing, but do not provide the same level of type safety as Datasets.
+
 **Q. What is the difference between action and transformation in spark ?**
 
 In Apache Spark, an action and a transformation are two distinct types of operations that can be performed on RDDs (Resilient Distributed Datasets) or DataFrames.
