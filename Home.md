@@ -817,3 +817,17 @@ Here's an example of using repartitionByRange to partition data by the "column_n
 In both cases, you can specify the number of partitions you want to create. The actual number of partitions created may be different, but Spark will try to achieve the number you specify.
 
 
+## **Error Scenario**
+
+**Q. what will happen if there is a failure while spark write to csv file ?**
+
+Ans : In Apache Spark, if there is a failure while writing to a CSV file, it will depend on the configuration of the Spark job and the type of failure that occurs.
+
+If the failure is due to a node in the cluster crashing or losing network connectivity, Spark will automatically detect the failure and reschedule the failed task to another node in the cluster to continue processing. This helps to ensure that the data is processed even in the event of failures in the cluster.
+
+If the failure is due to a disk error or other storage-related issue, Spark may be unable to recover from the error and may require manual intervention. In this case, the output file may be partially written or corrupted, and the data may need to be regenerated.
+
+To mitigate the risk of data loss, it is a good practice to configure Spark to write the data in a fault-tolerant manner. For example, Spark can write the data to multiple disk locations or use a distributed file system such as HDFS, which provides built-in data replication and fault tolerance.
+
+In summary, the outcome of a failure while writing to a CSV file in Spark will depend on the type of failure and the configuration of the Spark job. To minimize the risk of data loss, it is important to configure Spark to write data in a fault-tolerant manner.
+
