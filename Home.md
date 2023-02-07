@@ -64,6 +64,12 @@ Spark provides a fast and flexible data processing framework that can be used fo
 
 Answer : Dynamic pruning in Apache Spark is a feature that enables Spark to dynamically remove unneeded data from intermediate results as a query is executing. This can significantly reduce the amount of data that needs to be processed, leading to improved query performance and lower resource utilization. Dynamic pruning works by using column and filter pruning techniques to determine which data can be safely excluded from a query without affecting its results. By dynamically adjusting the pruning strategy during query execution, Spark can optimize query performance for changing workloads and improve overall cluster utilization.
 
+**Q. what is partitioning pruning in spark ?**
+
+Answer : Partition pruning is an optimization technique in Apache Spark that allows the system to eliminate data partitions that are not required for a particular query. This is achieved by examining the data partitioning structure and filtering out the partitions that don't contain any relevant data for the query. Partition pruning can greatly reduce the amount of data that needs to be processed, leading to improved query performance and reduced resource utilization.
+
+In Spark, partition pruning is enabled by default for certain data sources like Parquet and Hive. When the data is partitioned and partition pruning is enabled, Spark will look for information about the partitioning structure in the metadata and use that information to determine which partitions to prune. This way, Spark can process only the partitions that are relevant to the query, which can result in significant performance improvements.
+
 **Q. What is the difference between dataset and dataframe in spark ?**
 
 Answer : In Apache Spark, both Datasets and DataFrames are APIs for processing structured data, but they have some important differences.
