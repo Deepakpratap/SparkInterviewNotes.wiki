@@ -216,6 +216,17 @@ RDD (Resilient Distributed Datasets) is the fundamental data structure in Apache
 
 Ans: No, RDDs are designed to be immutable. This means that once an RDD is created, its elements cannot be changed. Instead, any transformation on an RDD creates a new RDD that is derived from the original RDD. This immutability makes RDDs well suited for distributed processing, as it allows for efficient management and fault tolerance.
 
+**Q. What is the difference between lineage graph and DAG in spark ?**
+
+Ans : Lineage graph and DAG are related but distinct concepts in Apache Spark, a fast and general-purpose cluster computing system.
+
+A lineage graph is a record of the transformations that were applied to a RDD (Resilient Distributed Dataset), which is Spark's fundamental data structure. A lineage graph captures the dependencies between RDD partitions and allows Spark to recover lost data in case of node failures.
+
+A DAG (Directed Acyclic Graph) is a graphical representation of the stages in a Spark application and the dependencies between them. A DAG represents the flow of data through the transformations that are applied to the data. The DAG is used by the Spark scheduler to optimize the execution of tasks and stages in a Spark application.
+
+In summary, the lineage graph is used to ensure the fault-tolerance of RDDs, while the DAG is used to optimize the execution of Spark applications.
+
+
 **Q. What is Spark SQL and why is it important?**
 
 Ans:
