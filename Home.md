@@ -60,6 +60,10 @@ Spark provides a fast and flexible data processing framework that can be used fo
 
 * Spark's key strengths include its fast in-memory data processing capabilities, its ability to scale across a cluster of commodity hardware, and its support for a wide range of programming languages, including Scala, Python, and Java.
 
+**Q. what is dynamic pruning in spark ?**
+
+Answer : Dynamic pruning in Apache Spark is a feature that enables Spark to dynamically remove unneeded data from intermediate results as a query is executing. This can significantly reduce the amount of data that needs to be processed, leading to improved query performance and lower resource utilization. Dynamic pruning works by using column and filter pruning techniques to determine which data can be safely excluded from a query without affecting its results. By dynamically adjusting the pruning strategy during query execution, Spark can optimize query performance for changing workloads and improve overall cluster utilization.
+
 **Q. What is the difference between dataset and dataframe in spark ?**
 
 Answer : In Apache Spark, both Datasets and DataFrames are APIs for processing structured data, but they have some important differences.
