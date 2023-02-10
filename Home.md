@@ -943,3 +943,7 @@ joined_df = df1.join(broadcast(df2), on="id", how="inner")
 In this example, the smaller dataframe df2 is broadcasted to all the executors using the broadcast hint. This means that the df2 dataframe will be available on all the executors, and the join between df1 and df2 will be performed locally on each executor. This can be much faster than shuffling the data over the network, especially if the size of df2 is small compared to the size of df1.
 
 Note that the use of broadcast join is not always the best option, and it depends on the size of the dataframes and the available memory on the executors. If one of the dataframes is too large to fit in the memory of a single executor, Spark will fail with an out-of-memory error.
+
+## Video references
+
+[Top 5 mistakes while writing spark application](https://youtu.be/vfiJQ7wg81Y)
