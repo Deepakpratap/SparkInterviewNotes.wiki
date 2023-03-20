@@ -29,6 +29,29 @@ A DAG (Directed Acyclic Graph) is a graphical representation of the stages in a 
 
 In summary, the lineage graph is used to ensure the fault-tolerance of RDDs, while the DAG is used to optimize the execution of Spark applications.
 
+**Q. How spark works ?**
+
+**Ans:** Apache Spark is a distributed computing system designed for large-scale data processing, which can handle a wide range of data processing workloads, from batch processing to stream processing, machine learning, and graph processing.
+
+Here is a brief overview of how Spark works:
+
+**Cluster Manager:** Spark relies on a cluster manager to manage resources and schedule tasks across a cluster of machines. Spark supports several cluster managers such as YARN, Mesos, and Kubernetes.
+
+**Driver program:** The driver program is the entry point to a Spark application. It runs the main function and coordinates the execution of tasks across the cluster.
+
+**Spark Context:** The Spark Context is the main interface to the Spark API. It connects to the cluster manager and allocates resources for the application.
+
+**Resilient Distributed Datasets (RDDs)**: RDDs are the primary data abstraction in Spark. They represent immutable, distributed collections of objects that can be processed in parallel across a cluster.
+
+**Transformations**: Spark provides a set of transformations to manipulate RDDs, such as map, filter, and reduce. Transformations are lazy, meaning they do not compute results immediately, but instead create a new RDD.
+
+**Actions**: Actions are operations that trigger the computation of RDDs, such as count, collect, and save. Actions materialize the results of RDDs and return the results to the driver program.
+
+**Execution plan**: Spark generates an execution plan for each RDD based on the transformations and actions applied to it. The execution plan optimizes the computation and parallelizes the tasks across the cluster.
+
+**Executors**: Executors are the worker nodes that execute tasks on the RDDs. They run in parallel on the cluster and communicate with the driver program and cluster manager to coordinate the execution of tasks.
+
+
 **Q.What are the different types of transformations in Spark?**
 
 Types of transformations in Spark include: map, filter, flatMap, union, and groupByKey.
